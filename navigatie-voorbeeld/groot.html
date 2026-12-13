@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Responsieve en toegankelijke navigatie</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+	<!--	button wordt geladen door JavaScript -->
+	<h1>Navigatievoorbeeld</h1>
+	<nav aria-labelledby="navigation-heading" id="site-nav" class="site-nav">
+		<h2 id="navigation-heading" class="screen-reader-text" lang="en-US">Site</h2>
+		<ul>
+			<li><a href="index.html">Home</a></li>
+			<li>
+				<span>Nieuws</span>
+				<ul>
+					<li><a href="groot.html">Groot nieuws</a></li>
+					<li><a href="klein.html">Klein nieuws</a></li>
+				</ul>
+			</li>
+			<li>
+				<span>Producten</span>
+				<ul>
+					<li><a href="hout.html">Hout</a></li>
+					<li><a href="metaal.html">Metaaloverschotten</a></li>
+				</ul>
+			</li>
+			<li><a href="over.html">Over ons</a></li>
+			<li><a href="contact.html">Contact</a></li>
+		</ul>
+	</nav>
+</header>
+
+<main>
+	<section>
+		<h2>Nieuws</h2>
+		<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Deleniti esse harum itaque maiores molestias praesentium veniam? Alias, amet deserunt fugiat, id ipsa minima modi praesentium quas quia quisquam reiciendis totam!</p>
+		<p>Ga naar de <a href="/projecten">projectenpagina</a>.</p>
+
+	</section>
+</main>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

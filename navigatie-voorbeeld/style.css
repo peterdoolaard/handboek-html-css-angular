@@ -1,0 +1,205 @@
+:root {
+	--header-offset: 5rem;
+	--page-padding: 0.5rem;
+}
+
+@media (min-width: 768px){
+	:root {
+		--page-padding: 1rem;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	margin: 0;
+	min-block-size: 100dvh;
+}
+
+body:has(button[aria-expanded="true"]) {
+	position: fixed;
+}
+
+main {
+	align-self: stretch;
+	padding: var(--page-padding);
+}
+
+[hidden] {
+	display: none;
+}
+
+.screen-reader-text:not(:focus):not(:active) {
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+:focus {
+	outline: none;
+}
+
+:focus-visible {
+	outline: 2px solid deeppink;
+	outline-offset: 2px;
+}
+
+button {
+	background-color: transparent;
+	border: none;
+	color: currentColor;
+	font: inherit;
+	padding: 0;
+}
+
+header {
+	align-items: center;
+	background: whitesmoke;
+	column-gap: 2rem;
+	display: flex;
+	flex-direction: row;
+	min-block-size: var(--header-offset);
+	padding: var(--page-padding);
+}
+
+@media (min-width: 768px) {
+	header {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+h1 {
+	font-size: 1.25rem;
+	font-weight: normal;
+	margin: 0;
+}
+
+.site-nav {
+	background-color: whitesmoke;
+	block-size: 100vh;
+	inline-size: 100%;
+	left: 0;
+	padding: 1rem var(--page-padding);
+	position: fixed;
+	top: 80px;
+}
+
+.script .site-nav {
+	transform: translateX(-100%);
+	transition: all 250ms ease-in-out 10ms;
+	visibility: hidden;
+}
+
+.script button[aria-expanded="true"] ~ .site-nav {
+	transform: translateX(0);
+	visibility: visible;
+}
+
+
+@media (min-width: 768px) {
+	.site-nav {
+		block-size: auto;
+		inline-size: auto;
+		padding-inline: 0;
+		position: static;
+	}
+}
+
+.site-nav ul {
+	list-style-type: "";
+	margin: 0;
+	padding: 0;
+}
+
+@media (min-width: 768px) {
+	.script .site-nav {
+		transform: translateX(0);
+		visibility: visible;
+	}
+
+	.script .site-nav > ul {
+		column-gap: 1rem;
+		display: flex;
+	}
+
+	.script .site-nav > ul ul {
+		background-color: whitesmoke;
+		box-shadow: 0 0 4px hsl(0 0% 0% / 0.2);
+		flex-flow: column;
+		inline-size: max-content;
+		margin-inline: 0;
+		padding-inline: 0.5rem;
+		position: absolute;
+	}
+
+	.script .site-nav [data-has-children] {
+		position: relative;
+	}
+}
+
+.site-nav ul ul {
+	margin-inline-start: 1rem;
+}
+
+.site-nav :is(a:any-link, span, button[aria-controls^="dropdown"]) {
+	color: inherit;
+	display: inline-block;
+	inline-size: 100%;
+	padding-block: 0.5rem;
+	text-decoration: none;
+}
+
+.site-nav :is(a:hover, [aria-current]) {
+	color: deeppink;
+	text-decoration: underline;
+}
+
+button[aria-controls="site-nav"] {
+	background: transparent center/cover no-repeat;
+	block-size: 2rem;
+	border: none;
+	cursor: pointer;
+	inline-size: 2rem;
+}
+
+button[aria-controls="site-nav"] {
+	color: deeppink;
+	text-decoration: underline;
+}
+
+button[aria-controls="site-nav"][aria-expanded="false"] {
+	background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgLTk2MCA5NjAgOTYwIiB3aWR0aD0iMjQiPjxwYXRoIGQ9Ik0xMjAtMjQwdi04MGg3MjB2ODBIMTIwWm0wLTIwMHYtODBoNzIwdjgwSDEyMFptMC0yMDB2LTgwaDcyMHY4MEgxMjBaIi8+PC9zdmc+);
+}
+
+button[aria-controls="site-nav"][aria-expanded="true"] {
+	background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgLTk2MCA5NjAgOTYwIiB3aWR0aD0iMjQiPjxwYXRoIGQ9Im0yNTYtMjAwLTU2LTU2IDIyNC0yMjQtMjI0LTIyNCA1Ni01NiAyMjQgMjI0IDIyNC0yMjQgNTYgNTYtMjI0IDIyNCAyMjQgMjI0LTU2IDU2LTIyNC0yMjQtMjI0IDIyNFoiLz48L3N2Zz4=);
+}
+
+.site-nav button[aria-controls^="dropdown"] {
+	align-items: center;
+	column-gap: 0.5rem;
+	cursor: pointer;
+	display: flex;
+}
+
+.site-nav button[aria-controls^="dropdown"]:hover {
+	color: deeppink;
+	text-decoration: underline;
+}
+
+.site-nav button[aria-controls^="dropdown"] svg {
+	transition: 200ms transform ease-in-out;
+}
+
+.site-nav button[aria-controls^="dropdown"][aria-expanded="true"] svg {
+	transform: rotate(-180deg);
+}
+
